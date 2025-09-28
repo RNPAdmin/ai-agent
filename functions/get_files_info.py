@@ -1,4 +1,19 @@
 import os
+from google.genai import types
+
+schema_get_files_info = types.FunctionDeclaration(
+    name="get_files_info",
+    description="Lists files in the specified directory along with their sizes, constrained to the working directory.",
+    parameters=types.Schema(
+        type=types.Type.OBJECT,
+        properties={
+            "directory": types.Schema(
+                type=types.Type.STRING,
+                description="Directory to list from, relative to the working directory."
+            ),
+        },
+    ),
+)
 
 def get_files_info(working_directory, directory="."):
     wd_abs = os.path.abspath(working_directory)
@@ -23,3 +38,4 @@ def get_files_info(working_directory, directory="."):
         return f"Error: {e}"
     
     return "\n".join(result)
+
